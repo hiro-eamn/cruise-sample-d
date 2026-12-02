@@ -1,0 +1,42 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>カート（テスト用）｜あおなみ旅行社</title>
+<style>
+body{margin:0;font-family:"Yu Gothic","Hiragino Kaku Gothic ProN","Meiryo",sans-serif;color:#1a2733;background:#eef5f9;line-height:1.8}
+.box{max-width:640px;margin:32px auto;background:#fff;border:1px solid #d3dee6;border-radius:8px;padding:24px}
+h1{font-size:20px;margin:0 0 12px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #d3dee6;padding:8px 10px;text-align:left}
+th{background:#eef5f9;width:11em}.err{color:#d6402f;font-weight:700}.note{font-size:13px;color:#5a6b78}
+</style></head><body>
+<div class="box">
+  <h1>カートに入った内容（テスト用の画面）</h1>
+  <p class="note">商品ページのボタンから渡された内容を、カート側の商品マスタと照らして表示します。カート側のマスタは正しい前提です。</p>
+  <div id="out"></div>
+  <p><a href="index.html#booking">商品ページへ戻る</a></p>
+</div>
+<script>
+(function(){
+  var MASTER = {"MED12B-1-BAL-Y": {"pax": 1, "room": "バルコニー付き海側客室", "cls": "エコノミークラス", "unit": 1278000}, "MED12B-1-BAL-PY": {"pax": 1, "room": "バルコニー付き海側客室", "cls": "プレミアムエコノミークラス", "unit": 1498000}, "MED12B-1-BAL-C": {"pax": 1, "room": "バルコニー付き海側客室", "cls": "ビジネスクラス", "unit": 1958000}, "MED12B-1-JSU-Y": {"pax": 1, "room": "ジュニアスイート", "cls": "エコノミークラス", "unit": 1598000}, "MED12B-1-JSU-PY": {"pax": 1, "room": "ジュニアスイート", "cls": "プレミアムエコノミークラス", "unit": 1818000}, "MED12B-1-JSU-C": {"pax": 1, "room": "ジュニアスイート", "cls": "ビジネスクラス", "unit": 2278000}, "MED12B-1-STE-Y": {"pax": 1, "room": "スイート", "cls": "エコノミークラス", "unit": 2098000}, "MED12B-1-STE-PY": {"pax": 1, "room": "スイート", "cls": "プレミアムエコノミークラス", "unit": 2318000}, "MED12B-1-STE-C": {"pax": 1, "room": "スイート", "cls": "ビジネスクラス", "unit": 2778000}, "MED12B-2-BAL-Y": {"pax": 2, "room": "バルコニー付き海側客室", "cls": "エコノミークラス", "unit": 998000}, "MED12B-2-BAL-PY": {"pax": 2, "room": "バルコニー付き海側客室", "cls": "プレミアムエコノミークラス", "unit": 1218000}, "MED12B-2-BAL-C": {"pax": 2, "room": "バルコニー付き海側客室", "cls": "ビジネスクラス", "unit": 1678000}, "MED12B-2-JSU-Y": {"pax": 2, "room": "ジュニアスイート", "cls": "エコノミークラス", "unit": 1178000}, "MED12B-2-JSU-PY": {"pax": 2, "room": "ジュニアスイート", "cls": "プレミアムエコノミークラス", "unit": 1398000}, "MED12B-2-JSU-C": {"pax": 2, "room": "ジュニアスイート", "cls": "ビジネスクラス", "unit": 1858000}, "MED12B-2-STE-Y": {"pax": 2, "room": "スイート", "cls": "エコノミークラス", "unit": 1418000}, "MED12B-2-STE-PY": {"pax": 2, "room": "スイート", "cls": "プレミアムエコノミークラス", "unit": 1638000}, "MED12B-2-STE-C": {"pax": 2, "room": "スイート", "cls": "ビジネスクラス", "unit": 2098000}, "MED12B-3-JSU-Y": {"pax": 3, "room": "ジュニアスイート", "cls": "エコノミークラス", "unit": 1118000}, "MED12B-3-JSU-PY": {"pax": 3, "room": "ジュニアスイート", "cls": "プレミアムエコノミークラス", "unit": 1338000}, "MED12B-3-JSU-C": {"pax": 3, "room": "ジュニアスイート", "cls": "ビジネスクラス", "unit": 1798000}, "MED12B-3-STE-Y": {"pax": 3, "room": "スイート", "cls": "エコノミークラス", "unit": 1358000}, "MED12B-3-STE-PY": {"pax": 3, "room": "スイート", "cls": "プレミアムエコノミークラス", "unit": 1578000}, "MED12B-3-STE-C": {"pax": 3, "room": "スイート", "cls": "ビジネスクラス", "unit": 2038000}};
+  var q = new URLSearchParams(location.search);
+  var plan = q.get("plan"), pax = q.get("pax");
+  var m = MASTER[plan];
+  var out = document.getElementById("out");
+  var yen = function(n){ return n.toLocaleString("ja-JP") + "円"; };
+  var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); };
+  if (!m) {
+    out.innerHTML = '<p class="err">該当する商品が見つかりません（受け取った商品コード：' + esc(plan) + '）</p>';
+    return;
+  }
+  var h = '<table>' +
+    '<tr><th>受け取った商品コード</th><td>' + esc(plan) + '</td></tr>' +
+    '<tr><th>人数</th><td>' + m.pax + '名</td></tr>' +
+    '<tr><th>客室タイプ</th><td>' + m.room + '</td></tr>' +
+    '<tr><th>座席クラス</th><td>' + m.cls + '</td></tr>' +
+    '<tr><th>旅行代金（お一人様）</th><td>' + yen(m.unit) + '</td></tr>' +
+    '<tr><th>合計</th><td>' + yen(m.unit * m.pax) + '</td></tr></table>';
+  if (String(m.pax) !== pax) {
+    h += '<p class="err">人数の指定（pax=' + esc(pax) + '）が商品コードの人数（' + m.pax + '名）と一致しません。</p>';
+  }
+  out.innerHTML = h;
+})();
+</script>
+</body></html>
